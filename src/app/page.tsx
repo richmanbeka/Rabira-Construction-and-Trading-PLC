@@ -1,5 +1,6 @@
 import Image from "next/image";
 import SiteNav from "@/components/site-nav";
+import ConsultationForm from "@/components/consultation-form";
 import {
   ArrowRight,
   Building2,
@@ -177,7 +178,7 @@ export default function Home() {
           <div className="cta">
             <div><p>Start a conversation</p><h2>Have a project in mind?</h2></div>
             <div className="cta-actions">
-              <a className="button button-light" href="mailto:rabiraconstruction@gmail.com">Request a Consultation <ArrowRight size={16} /></a>
+              <ConsultationForm />
               <a className="button button-outline" href="tel:+251935888889">Call +251 935 888 889</a>
             </div>
           </div>
