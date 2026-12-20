@@ -1,69 +1,207 @@
 import Image from "next/image";
+import SiteNav from "@/components/site-nav";
+import {
+  ArrowRight,
+  Building2,
+  CheckCircle2,
+  Droplets,
+  Factory,
+  Landmark,
+  Mail,
+  MapPin,
+  Phone,
+  Road,
+  ShieldCheck,
+  Truck,
+  Warehouse,
+} from "lucide-react";
+
+const serviceCards = [
+  {
+    title: "Water Works",
+    icon: Droplets,
+    image: "/images/water-works.png",
+    text: "Urban and rural water schemes, pump houses, reservoirs, pipelines and HDPE/steel networks.",
+  },
+  {
+    title: "Road Works",
+    icon: Road,
+    image: "/images/road-works.png",
+    text: "Earthworks, road surfacing, drainage systems, excavation and municipal infrastructure.",
+  },
+  {
+    title: "Building Works",
+    icon: Building2,
+    image: "/images/building-works.png",
+    text: "Commercial, residential and institutional buildings constructed to strict standards.",
+  },
+];
+
+const sectors = [
+  { name: "Construction Materials", icon: Warehouse, items: ["Bulk cement supply", "Reinforcement bars", "Pipes and fittings"] },
+  { name: "Metals & Minerals", icon: Landmark, items: ["Galvanized sheet metals", "Structural pipes", "Construction components"] },
+  { name: "Industrial Machinery", icon: Factory, items: ["Water pumps", "Diesel generators", "Agricultural equipment"] },
+  { name: "Commercial Vehicles", icon: Truck, items: ["Cargo trucks", "Concrete mixers", "Construction machinery"] },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <SiteNav />
+
+      <main>
+        <section className="hero">
+          <div className="container hero-inner">
+            <div className="hero-content">
+              <p className="eyebrow">Engineering Ethiopia&apos;s Future</p>
+            <h1>Building Reliable Infrastructure for Tomorrow</h1>
+            <p className="hero-lead">Delivering quality infrastructure, sustainable water works, road and building construction across Ethiopia.</p>
+            <div className="hero-actions">
+              <a className="button button-primary" href="#construction">Our Construction Services</a>
+              <a className="button button-ghost" href="#projects">Explore Projects <ArrowRight size={16} /></a>
+            </div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="stats-strip">
+          <div className="container stats-grid">
+            <div><strong>500m³+</strong><span>Reservoir Capacity</span></div>
+            <div><strong>150km+</strong><span>Water Pipelines</span></div>
+            <div><strong>Class-A</strong><span>Civil Engineering</span></div>
+            <div><strong>100%</strong><span>Safety Commitment</span></div>
+          </div>
         </div>
+      </section>
+
+      <section className="section" id="about">
+        <div className="container about-grid">
+          <div>
+            <p className="section-kicker">Who We Are</p>
+            <h2>A Solid Foundation in Civil Engineering &amp; Trading</h2>
+            <p>Established in 2018 E.C. (October 2025 G.C.), Rabira Construction and Trading PLC provides trusted infrastructure and supply solutions in Ethiopia.</p>
+            <p>Headquartered in Addis Ababa, we serve public and private sector clients with professional civil works and international trade services.</p>
+          </div>
+          <div className="numbers-grid">
+            <div><strong>ETB 150,000</strong><span>Registered Capital</span></div>
+            <div><strong>2018 E.C.</strong><span>Established</span></div>
+            <div><strong>Water Works &amp; Civil</strong><span>Core Specialization</span></div>
+            <div><strong>Import &amp; Export</strong><span>Global Trading</span></div>
+          </div>
+        </div>
+
+        <div className="container">
+          <h3 className="subheading">Founder &amp; Leadership</h3>
+          <div className="leaders-grid">
+            <article className="leader-card">
+              <div className="leader-avatar"><span>EB</span></div>
+              <div><h4>Mr. Enawu Base Juki</h4><p className="role">Founder &amp; General Manager</p><p>Extensive senior engineering and management experience with a track record across Ethiopia&apos;s infrastructure sector.</p></div>
+            </article>
+            <article className="leader-card">
+              <div className="leader-avatar leader-avatar-alt"><span>EF</span></div>
+              <div><h4>Ebise Fana</h4><p className="role">Co-Founder &amp; Director</p><p>Co-founding and commercial leadership focused on strategic partnership management.</p></div>
+            </article>
+          </div>
+        </div>
+
+        <div className="container pillars-grid">
+          <article><div className="pillar-icon"><ShieldCheck /></div><div><h4>Our Vision</h4><p>To become a trusted leader in Ethiopian infrastructure and competitive trading.</p></div></article>
+          <article><div className="pillar-icon"><CheckCircle2 /></div><div><h4>Our Mission</h4><p>Deliver high-quality work through dependable engineering and reliable supply.</p></div></article>
+          <article><div className="pillar-icon"><Landmark /></div><div><h4>Core Values</h4><p>Integrity, professionalism, accountability and customer satisfaction.</p></div></article>
+        </div>
+      </section>
+
+      <section className="section construction-section" id="construction">
+        <div className="container">
+          <div className="section-heading centered">
+            <p className="section-kicker">What We Build</p>
+            <h2>Construction &amp; Civil Engineering</h2>
+            <p>Practical solutions, certified engineering and disciplined delivery across Ethiopia.</p>
+          </div>
+          <div className="service-grid">
+            {serviceCards.map((service) => {
+              const Icon = service.icon;
+              return (
+                <article className="service-card" key={service.title}>
+                  <div className="service-title"><Icon size={30} /><h3>{service.title}</h3></div>
+                  <Image src={service.image} alt={service.title} width={900} height={160} unoptimized />
+                  <p>{service.text}</p>
+                  <a href="#contact">Learn more <ArrowRight size={14} /></a>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="section trading-section" id="trading">
+        <div className="container">
+          <div className="section-heading centered">
+            <p className="section-kicker">Trading Division</p>
+            <h2>Licensed Import, Export &amp; Wholesale Trading</h2>
+          </div>
+          <div className="sector-grid">
+            {sectors.map((sector) => {
+              const Icon = sector.icon;
+              return (
+                <article className="sector-card" key={sector.name}>
+                  <Icon className="sector-icon" size={25} />
+                  <h3>{sector.name}</h3>
+                  <ul>{sector.items.map((item) => <li key={item}>{item}</li>)}</ul>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="section projects-section" id="projects">
+        <div className="container">
+          <div className="section-heading centered"><p className="section-kicker">Selected Work</p><h2>Projects</h2></div>
+          <div className="project-grid">
+            {[
+              ["Deder Town Water Supply", "Water Works", "Deder, Oromia"],
+              ["Cheleleka Town Water Project", "Water Works", "Cheleleka, Ethiopia"],
+              ["Welkite Irrigation System", "Irrigation", "Welkite, Ethiopia"],
+              ["Gechi Town Water Supply", "Water Works", "Gechi, Ethiopia"],
+            ].map(([title, type, location], index) => (
+              <article className="project-card" key={title}>
+                <div className={`project-image project-image-${index}`} />
+                <div className="project-body"><p>{type}</p><h3>{title}</h3><span><MapPin size={13} /> {location}</span></div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="cta-section" id="contact">
+        <div className="container">
+          <div className="cta">
+            <div><p>Start a conversation</p><h2>Have a project in mind?</h2></div>
+            <div className="cta-actions">
+              <a className="button button-light" href="mailto:rabiraconstruction@gmail.com">Request a Consultation <ArrowRight size={16} /></a>
+              <a className="button button-outline" href="tel:+251935888889">Call +251 935 888 889</a>
+            </div>
+          </div>
+          <div className="cta-contact">
+            <a href="tel:+251935888889"><Phone size={15} /> +251 935 888 889</a>
+            <a href="tel:+251919195245"><Phone size={15} /> +251 919 195 245</a>
+            <a href="mailto:rabiraconstruction@gmail.com"><Mail size={15} /> rabiraconstruction@gmail.com</a>
+            <span><MapPin size={15} /> Bole Sub-City, Woreda 14, Addis Ababa, Ethiopia</span>
+          </div>
+        </div>
+      </section>
       </main>
-    </div>
+
+      <footer>
+        <div className="container footer-grid">
+          <div>
+            <Image src="/images/rabira-logo.png" alt="Rabira" width={180} height={65} />
+            <p>Bole Sub-City, Woreda 14, Addis Ababa, Ethiopia</p>
+          </div>
+          <div><h4>Quick Links</h4><a href="#about">About Us</a><a href="#construction">Construction</a><a href="#trading">Trading</a><a href="#projects">Projects</a></div>
+          <div><h4>Contact</h4><a href="tel:+251935888889"><Phone size={14} /> +251 935 888 889</a><a href="tel:+251919195245"><Phone size={14} /> +251 919 195 245</a><a href="mailto:rabiraconstruction@gmail.com"><Mail size={14} /> rabiraconstruction@gmail.com</a></div>
+        </div>
+        <div className="footer-bottom"><div className="container"><span>© 2026 Rabira Construction and Trading PLC. All Rights Reserved.</span><span>Privacy Policy · Terms of Service</span></div></div>
+      </footer>
+    </>
   );
 }
