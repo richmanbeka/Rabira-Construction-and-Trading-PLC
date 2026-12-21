@@ -1,6 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
 import SiteNav from "@/components/site-nav";
 import ConsultationForm from "@/components/consultation-form";
+import ProjectGallery from "@/components/project-gallery";
 import {
   ArrowRight,
   Building2,
@@ -157,9 +159,25 @@ export default function Home() {
       <section className="section projects-section" id="projects">
         <div className="container">
           <div className="section-heading centered"><p className="section-kicker">Selected Work</p><h2>Projects</h2></div>
+          <article className="featured-project">
+            <ProjectGallery />
+            <div className="featured-project-details">
+              <p className="featured-project-kicker">01 · Water Works</p>
+              <h3>Deder Town Water Supply Project</h3>
+              <p className="featured-project-period">2024–2026</p>
+              <p className="featured-project-execution">Executed under DAD Construction</p>
+              <ul>
+                <li>Construction of 200 m³ and 500 m³ reinforced concrete service reservoirs.</li>
+                <li>Construction of three wet wells and three pump houses.</li>
+                <li>Construction of two operator houses and two guard houses.</li>
+                <li>Installation of three booster pumps and three standby generators.</li>
+                <li>Supply and installation of steel and HDPE transmission and distribution pipelines.</li>
+                <li>Supervision and coordination of site construction activities and project implementation.</li>
+              </ul>
+            </div>
+          </article>
           <div className="project-grid">
             {[
-              ["Deder Town Water Supply", "Water Works", "Deder, Oromia"],
               ["Cheleleka Town Water Project", "Water Works", "Cheleleka, Ethiopia"],
               ["Welkite Irrigation System", "Irrigation", "Welkite, Ethiopia"],
               ["Gechi Town Water Supply", "Water Works", "Gechi, Ethiopia"],
@@ -194,12 +212,21 @@ export default function Home() {
 
       <footer>
         <div className="container footer-grid">
-          <div>
-            <Image src="/images/rabira-logo.png" alt="Rabira" width={180} height={65} />
-            <p>Bole Sub-City, Woreda 14, Addis Ababa, Ethiopia</p>
+          <div className="footer-brand">
+            <div className="footer-logo-card">
+              <Image src="/images/rabira-logo-transparent.png" alt="Rabira Construction and Trading PLC" width={140} height={152} />
+            </div>
           </div>
-          <div><h4>Quick Links</h4><a href="#about">About Us</a><a href="#construction">Construction</a><a href="#trading">Trading</a><a href="#projects">Projects</a></div>
+          <div><h4>Quick Links</h4><Link href="/">Home</Link><a href="#about">About Us</a><a href="#construction">Construction</a><a href="#trading">Trading</a><a href="#projects">Projects</a></div>
           <div><h4>Contact</h4><a href="tel:+251935888889"><Phone size={14} /> +251 935 888 889</a><a href="tel:+251919195245"><Phone size={14} /> +251 919 195 245</a><a href="mailto:rabiraconstruction@gmail.com"><Mail size={14} /> rabiraconstruction@gmail.com</a></div>
+          <div className="footer-location">
+            <h4>Location</h4>
+            <div className="footer-map-placeholder" role="img" aria-label="Map preview placeholder; map link coming soon">
+              <span className="footer-map-pin"><MapPin size={24} /></span>
+              <span className="footer-map-caption">Map link coming soon</span>
+            </div>
+            <p><MapPin size={15} /> Bole Sub-City, Woreda 14, Addis Ababa, Ethiopia</p>
+          </div>
         </div>
         <div className="footer-bottom"><div className="container"><span>© 2026 Rabira Construction and Trading PLC. All Rights Reserved.</span><span>Privacy Policy · Terms of Service</span></div></div>
       </footer>
