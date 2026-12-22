@@ -1,0 +1,600 @@
+[
+  {
+    "liveEdit": true,
+    "fields": [
+      {
+        "name": "name",
+        "type": "string"
+      },
+      {
+        "options": {
+          "list": [
+            {
+              "title": "Active",
+              "value": "active"
+            },
+            {
+              "title": "Archiving",
+              "value": "archiving"
+            },
+            {
+              "title": "Unarchiving",
+              "value": "unarchiving"
+            },
+            {
+              "title": "Archived",
+              "value": "archived"
+            },
+            {
+              "title": "Published",
+              "value": "published"
+            },
+            {
+              "title": "Publishing",
+              "value": "publishing"
+            },
+            {
+              "title": "Scheduled",
+              "value": "scheduled"
+            },
+            {
+              "title": "Scheduling",
+              "value": "scheduling"
+            }
+          ]
+        },
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "valid",
+                "constraint": [
+                  "active",
+                  "archiving",
+                  "unarchiving",
+                  "archived",
+                  "published",
+                  "publishing",
+                  "scheduled",
+                  "scheduling"
+                ]
+              }
+            ]
+          }
+        ],
+        "name": "state",
+        "type": "string"
+      },
+      {
+        "description": "Set when an action on the release failed, such as publishing or scheduling.",
+        "fields": [
+          {
+            "name": "message",
+            "type": "string"
+          }
+        ],
+        "hidden": true,
+        "name": "error",
+        "type": "object"
+      },
+      {
+        "name": "publishAt",
+        "type": "datetime",
+        "title": "Publish at"
+      },
+      {
+        "name": "publishedAt",
+        "type": "datetime",
+        "title": "Published at"
+      },
+      {
+        "name": "metadata",
+        "type": "sanity.releaseMetadata"
+      },
+      {
+        "description": "Documents that were in the release when it was published or archived.",
+        "of": [
+          {
+            "fields": [
+              {
+                "name": "id",
+                "type": "string",
+                "title": "Document ID"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "hidden": true,
+        "name": "finalDocumentStates",
+        "type": "array",
+        "title": "Final document states"
+      },
+      {
+        "description": "The user who took an action on the release that runs in the background, such as scheduling, unscheduling or publishing.",
+        "hidden": true,
+        "name": "userId",
+        "type": "string",
+        "title": "User ID"
+      }
+    ],
+    "readOnly": true,
+    "preview": {
+      "select": {
+        "title": "metadata.title",
+        "subtitle": "state"
+      }
+    },
+    "name": "system.release",
+    "type": "document",
+    "title": "Release"
+  },
+  {
+    "fields": [
+      {
+        "name": "title",
+        "type": "string"
+      },
+      {
+        "name": "description",
+        "type": "text"
+      },
+      {
+        "initialValue": "undecided",
+        "options": {
+          "list": [
+            {
+              "title": "ASAP",
+              "value": "asap"
+            },
+            {
+              "title": "At time",
+              "value": "scheduled"
+            },
+            {
+              "title": "Undecided",
+              "value": "undecided"
+            }
+          ]
+        },
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "valid",
+                "constraint": [
+                  "asap",
+                  "scheduled",
+                  "undecided"
+                ]
+              },
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "releaseType",
+        "type": "string",
+        "title": "Release type"
+      },
+      {
+        "hidden": "conditional",
+        "name": "intendedPublishAt",
+        "type": "datetime",
+        "title": "Intended publish date"
+      },
+      {
+        "options": {
+          "list": [
+            {
+              "title": "Many documents",
+              "value": "many"
+            },
+            {
+              "title": "One document",
+              "value": "one"
+            }
+          ]
+        },
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "valid",
+                "constraint": [
+                  "many",
+                  "one"
+                ]
+              }
+            ]
+          }
+        ],
+        "hidden": true,
+        "name": "cardinality",
+        "type": "string"
+      }
+    ],
+    "name": "sanity.releaseMetadata",
+    "type": "object",
+    "title": "Release metadata"
+  },
+  {
+    "initialValue": {
+      "heroTitle": "Building Reliable Infrastructure for Tomorrow",
+      "heroLead": "Delivering quality infrastructure, sustainable water works, road and building construction across Ethiopia.",
+      "aboutParagraphs": [
+        "Rabira Construction and Trading PLC is a legally registered Ethiopian Private Limited Company, co-founded in 2018 E.C. (October 2025 G.C.) by Mr. Enawu Dase Juki and Ebise Fana. Headquartered in Bole Sub-City, Woreda 14, Addis Ababa, the company is registered under Commercial Registration No. AACATB/2/0232827/2018.",
+        "Licensed in civil construction, water works, road and building construction, site preparation, and international import and export, Rabira serves public institutions and private clients across Ethiopia.",
+        "Rabira builds on a strong technical foundation to deliver water supply, reservoir, pipeline, irrigation, road, and building projects. The company combines quality construction with dependable trading services for public institutions and private clients across Ethiopia."
+      ],
+      "projects": [
+        {
+          "title": "Deder Town Water Supply Project",
+          "category": "Water Works",
+          "period": "2024–2026",
+          "execution": "Executed under DAD Construction",
+          "description": [
+            "Construction of 200 m³ and 500 m³ reinforced concrete service reservoirs.",
+            "Construction of three wet wells and three pump houses.",
+            "Construction of two operator houses and two guard houses.",
+            "Installation of three booster pumps and three standby generators.",
+            "Supply and installation of steel and HDPE transmission and distribution pipelines.",
+            "Supervision and coordination of site construction activities and project implementation."
+          ]
+        },
+        {
+          "title": "Cheleleka Town Water Supply Project",
+          "category": "Water Works",
+          "period": "2022–2024",
+          "execution": "Executed under DAD Construction",
+          "description": [
+            "Construction of a 500 m³ reinforced concrete service reservoir.",
+            "Construction of a generator house and administrative site office.",
+            "Execution of main pipeline installation works.",
+            "Expansion of the town water distribution network.",
+            "Coordination and supervision of civil and pipeline construction."
+          ]
+        },
+        {
+          "title": "Welkite Medium-Scale Irrigation Project",
+          "category": "Irrigation",
+          "period": "2021–2022",
+          "execution": "Executed under DAD Construction",
+          "description": [
+            "Construction of diversion headworks and protective wing walls.",
+            "Excavation and lining of main and secondary irrigation canals.",
+            "Construction of associated hydraulic control structures.",
+            "Supervision and coordination of irrigation infrastructure construction activities."
+          ]
+        },
+        {
+          "title": "Gechi Town Water Supply Project",
+          "category": "Water Works",
+          "period": "2020–2021",
+          "execution": "Executed under DAD Construction",
+          "description": [
+            "Construction of a 200 m³ reinforced concrete service reservoir.",
+            "Installation of water distribution systems and pipeline networks.",
+            "Construction of a generator house and chemical dosing house.",
+            "Execution of associated civil and ancillary construction works."
+          ]
+        }
+      ],
+      "founders": [
+        {
+          "name": "Mr. Enawu Dase Juki",
+          "role": "Founder & General Manager · Hydraulic and Water Resources Engineer",
+          "biography": [
+            "Mr. Enawu Dase Juki is a Hydraulic and Water Resources Engineer with a BSc from Ambo University, Ethiopia (2019). As Founder and General Manager of Rabira Construction and Trading PLC, he leads construction operations, project coordination, resource management, and business development.",
+            "His professional work focuses on water supply infrastructure, irrigation development, hydraulic engineering, and construction project management."
+          ],
+          "education": "BSc in Hydraulic and Water Resources Engineering · Ambo University, Ethiopia · 2019",
+          "expertise": [
+            "Water Supply Infrastructure",
+            "Hydraulic Engineering",
+            "Irrigation Projects",
+            "Construction Management",
+            "Project Planning and Coordination"
+          ],
+          "photoUrl": "/images/team/enawu-dase-juki.png",
+          "email": "enawudase45@gmail.com",
+          "linkedin": "https://www.linkedin.com/in/enawu-dase-85a34729b/"
+        },
+        {
+          "name": "Ebise Fana",
+          "role": "Co-Founder & Director",
+          "biography": [
+            "Co-founding and commercial leadership focused on strategic partnership management."
+          ],
+          "photoUrl": "/images/team/ebise-fana.png"
+        }
+      ],
+      "contact": {
+        "email": "rabiraconstruction@gmail.com",
+        "phones": [
+          "+251 935 888 889",
+          "+251 919 195 245"
+        ],
+        "address": "Bole Sub-City, Woreda 14, Addis Ababa, Ethiopia",
+        "linkedin": "https://www.linkedin.com/in/rabira-construction-and-trading-plc-41a721393/"
+      }
+    },
+    "fields": [
+      {
+        "name": "heroTitle",
+        "type": "string",
+        "title": "Homepage headline"
+      },
+      {
+        "rows": 3,
+        "name": "heroLead",
+        "type": "text",
+        "title": "Homepage introduction"
+      },
+      {
+        "of": [
+          {
+            "rows": 3,
+            "type": "text"
+          }
+        ],
+        "name": "aboutParagraphs",
+        "type": "array",
+        "title": "About the company"
+      },
+      {
+        "of": [
+          {
+            "fields": [
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ]
+                  }
+                ],
+                "name": "title",
+                "type": "string"
+              },
+              {
+                "name": "category",
+                "type": "string"
+              },
+              {
+                "name": "period",
+                "type": "string"
+              },
+              {
+                "name": "execution",
+                "type": "string"
+              },
+              {
+                "of": [
+                  {
+                    "type": "string"
+                  }
+                ],
+                "name": "description",
+                "type": "array",
+                "title": "Project details"
+              },
+              {
+                "of": [
+                  {
+                    "fields": [
+                      {
+                        "options": {
+                          "hotspot": true
+                        },
+                        "name": "image",
+                        "type": "image"
+                      },
+                      {
+                        "name": "alt",
+                        "type": "string"
+                      },
+                      {
+                        "readOnly": true,
+                        "name": "localUrl",
+                        "type": "string",
+                        "title": "Existing website photo"
+                      }
+                    ],
+                    "preview": {
+                      "select": {
+                        "title": "alt",
+                        "media": "image"
+                      }
+                    },
+                    "type": "object"
+                  }
+                ],
+                "name": "gallery",
+                "type": "array",
+                "title": "Project photos"
+              }
+            ],
+            "preview": {
+              "select": {
+                "title": "title",
+                "subtitle": "category"
+              }
+            },
+            "type": "object"
+          }
+        ],
+        "name": "projects",
+        "type": "array"
+      },
+      {
+        "of": [
+          {
+            "fields": [
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ]
+                  }
+                ],
+                "name": "name",
+                "type": "string"
+              },
+              {
+                "name": "role",
+                "type": "string"
+              },
+              {
+                "of": [
+                  {
+                    "rows": 3,
+                    "type": "text"
+                  }
+                ],
+                "name": "biography",
+                "type": "array"
+              },
+              {
+                "name": "education",
+                "type": "string"
+              },
+              {
+                "of": [
+                  {
+                    "type": "string"
+                  }
+                ],
+                "name": "expertise",
+                "type": "array"
+              },
+              {
+                "options": {
+                  "hotspot": true
+                },
+                "name": "photo",
+                "type": "image"
+              },
+              {
+                "readOnly": true,
+                "name": "photoUrl",
+                "type": "string",
+                "title": "Existing website photo"
+              },
+              {
+                "name": "email",
+                "type": "string"
+              },
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "uri",
+                        "constraint": {
+                          "options": {
+                            "scheme": [
+                              "/^http$/",
+                              "/^https$/"
+                            ],
+                            "allowRelative": false,
+                            "relativeOnly": false,
+                            "allowCredentials": false
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "name": "linkedin",
+                "type": "url",
+                "title": "LinkedIn profile URL"
+              }
+            ],
+            "preview": {
+              "select": {
+                "title": "name",
+                "subtitle": "role",
+                "media": "photo"
+              }
+            },
+            "type": "object"
+          }
+        ],
+        "name": "founders",
+        "type": "array",
+        "title": "Founders and leadership"
+      },
+      {
+        "fields": [
+          {
+            "name": "email",
+            "type": "string",
+            "title": "Company email"
+          },
+          {
+            "of": [
+              {
+                "type": "string"
+              }
+            ],
+            "name": "phones",
+            "type": "array",
+            "title": "Phone numbers"
+          },
+          {
+            "name": "address",
+            "type": "string"
+          },
+          {
+            "validation": [
+              {
+                "level": "error",
+                "rules": [
+                  {
+                    "flag": "uri",
+                    "constraint": {
+                      "options": {
+                        "scheme": [
+                          "/^http$/",
+                          "/^https$/"
+                        ],
+                        "allowRelative": false,
+                        "relativeOnly": false,
+                        "allowCredentials": false
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "name": "linkedin",
+            "type": "url",
+            "title": "Company LinkedIn URL"
+          }
+        ],
+        "name": "contact",
+        "type": "object",
+        "title": "Contact details and social links"
+      }
+    ],
+    "name": "siteSettings",
+    "type": "document",
+    "title": "Website content"
+  }
+]

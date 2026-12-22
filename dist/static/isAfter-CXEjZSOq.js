@@ -1,0 +1,1 @@
+import{pf as e}from"./sanity-DVjLeWED.js";function t(t,n){return+e(t)>+e(n)}export{t};

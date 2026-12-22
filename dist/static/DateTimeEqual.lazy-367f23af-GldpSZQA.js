@@ -1,0 +1,1 @@
+import{Sb as e,Ux as t}from"./sanity-DVjLeWED.js";import{t as n}from"./CommonDateEqual-2625277e-XKNG6T4p.js";var r=t(),i=e();function a(e){let t=r.c(2),a;return t[0]===e?a=t[1]:(a=i.jsx(n,{...e,isDateTime:!0}),t[0]=e,t[1]=a),a}export{a as default};

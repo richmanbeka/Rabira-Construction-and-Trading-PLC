@@ -1,0 +1,1 @@
+import{Lf as e,nx as t,wx as n,xx as r}from"./sanity-DVjLeWED.js";function i(e){return!!(e?.[`sanity.project`])?.some(e=>e.grants.some(e=>e.name===`deployStudio`))}function a(a){return a.config().projectId?r(e(a).pipe(t(()=>n({})))).then(i):Promise.resolve(!1)}export{i as n,a as t};
