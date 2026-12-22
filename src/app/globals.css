@@ -185,9 +185,14 @@ section[id], .cta-section[id] { scroll-margin-top: 100px; }
 .consultation-status.error { background: #fff4f4; color: #9e3535; }
 .consultation-form label { display: grid; gap: 7px; color: var(--navy-dark); font-size: 13px; font-weight: 700; }
 .consultation-form label span { color: #74808e; font-weight: 400; }
-.consultation-form input, .consultation-form textarea { width: 100%; min-width: 0; border: 1px solid #cfd8e1; border-radius: 6px; padding: 11px 12px; background: #fff; color: var(--foreground); font: inherit; font-size: 15px; }
+.consultation-form input, .consultation-form select, .consultation-form textarea { width: 100%; min-width: 0; border: 1px solid #cfd8e1; border-radius: 6px; padding: 11px 12px; background: #fff; color: var(--foreground); font: inherit; font-size: 15px; }
+.consultation-form .phone-input-row { display: grid; grid-template-columns: minmax(130px, 0.9fr) minmax(0, 1.1fr); gap: 8px; }
+.consultation-form .phone-country-code { position: relative; display: block; }
+.consultation-form .phone-country-flag { position: absolute; z-index: 1; top: 50%; left: 11px; transform: translateY(-50%); color: var(--foreground); font-size: 17px; line-height: 1; }
+.consultation-form .phone-country-code input { padding-left: 38px; }
+.consultation-form .phone-input-row select { padding-left: 9px; padding-right: 7px; font-size: 13px; }
 .consultation-form textarea { resize: vertical; }
-.consultation-form input:focus, .consultation-form textarea:focus { outline: 2px solid #1d69a2; outline-offset: 1px; border-color: #1d69a2; }
+.consultation-form input:focus, .consultation-form select:focus, .consultation-form textarea:focus { outline: 2px solid #1d69a2; outline-offset: 1px; border-color: #1d69a2; }
 .consultation-form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .consultation-form .button { justify-self: start; border: 0; cursor: pointer; }
 .consultation-draft { display: grid; justify-items: start; gap: 12px; border-radius: 8px; padding: 16px; background: #edf4fb; }

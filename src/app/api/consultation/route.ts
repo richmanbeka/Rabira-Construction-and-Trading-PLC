@@ -5,6 +5,7 @@ type ConsultationPayload = {
   name?: unknown;
   email?: unknown;
   phone?: unknown;
+  countryCode?: unknown;
   details?: unknown;
   companyWebsite?: unknown;
 };
@@ -38,10 +39,11 @@ export async function POST(request: Request) {
   const name = text(form.name, 120).replace(/[\r\n\x00-\x1f\x7f]/g, " ");
   const email = text(form.email, 254);
   const phoneInput = text(form.phone, 40);
-  const phone = phoneInput.replace(/[\s()-]/g, "");
+  const countryCode = text(form.countryCode, 5);
+  const phone = `${countryCode}${phoneInput}`.replace(/[\s()-]/g, "");
   const details = text(form.details, 5000);
   const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-  const validPhone = /^\+[1-9]\d{7,14}$/.test(phone);
+  const validPhone = /^\+[1-9]\d{7,14}$/.test(phone) && /^\+[1-9]\d{0,3}$/.test(countryCode);
 
   if (!name || !validEmail || !details) {
     return Response.json(
@@ -52,7 +54,7 @@ export async function POST(request: Request) {
 
   if (!validPhone) {
     return Response.json(
-      { error: "Enter your phone number with a country code, for example +251 912 345 678." },
+      { error: "Choose a country code and enter a valid phone number." },
       { status: 400 },
     );
   }

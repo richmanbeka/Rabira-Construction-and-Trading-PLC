@@ -5,8 +5,28 @@ import { ArrowRight, X } from "lucide-react";
 
 type SubmitStatus = { kind: "success" | "error"; message: string };
 
+const countryCodes = [
+  ["ET", "🇪🇹", "Ethiopia", "+251"], ["US", "🇺🇸", "United States", "+1"],
+  ["CA", "🇨🇦", "Canada", "+1"], ["GB", "🇬🇧", "United Kingdom", "+44"],
+  ["AE", "🇦🇪", "United Arab Emirates", "+971"], ["SA", "🇸🇦", "Saudi Arabia", "+966"],
+  ["KE", "🇰🇪", "Kenya", "+254"], ["UG", "🇺🇬", "Uganda", "+256"],
+  ["TZ", "🇹🇿", "Tanzania", "+255"], ["SO", "🇸🇴", "Somalia", "+252"],
+  ["ER", "🇪🇷", "Eritrea", "+291"], ["SD", "🇸🇩", "Sudan", "+249"],
+  ["SS", "🇸🇸", "South Sudan", "+211"], ["DJ", "🇩🇯", "Djibouti", "+253"],
+  ["EG", "🇪🇬", "Egypt", "+20"], ["ZA", "🇿🇦", "South Africa", "+27"],
+  ["NG", "🇳🇬", "Nigeria", "+234"], ["GH", "🇬🇭", "Ghana", "+233"],
+  ["IN", "🇮🇳", "India", "+91"], ["PK", "🇵🇰", "Pakistan", "+92"],
+  ["CN", "🇨🇳", "China", "+86"], ["JP", "🇯🇵", "Japan", "+81"],
+  ["AU", "🇦🇺", "Australia", "+61"], ["DE", "🇩🇪", "Germany", "+49"],
+  ["FR", "🇫🇷", "France", "+33"], ["IT", "🇮🇹", "Italy", "+39"],
+  ["NL", "🇳🇱", "Netherlands", "+31"], ["TR", "🇹🇷", "Türkiye", "+90"],
+  ["BR", "🇧🇷", "Brazil", "+55"], ["MX", "🇲🇽", "Mexico", "+52"],
+] as const;
+
 export default function ConsultationForm() {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const [countryCode, setCountryCode] = useState("+251");
+  const countryFlag = countryCodes.find(([, , , dialCode]) => dialCode === countryCode)?.[1] || "🌐";
   const [pending, setPending] = useState(false);
   const [status, setStatus] = useState<SubmitStatus | null>(null);
 
@@ -106,17 +126,40 @@ export default function ConsultationForm() {
               <input name="email" type="email" autoComplete="email" required />
             </label>
             <label>
-              Phone number <span>Include country code, e.g. +251</span>
-              <input
-                name="phone"
-                type="tel"
-                autoComplete="tel"
-                inputMode="tel"
-                placeholder="+251 912 345 678"
-                pattern="\+[1-9][0-9\s()-]{7,18}"
-                title="Enter your number with a country code, for example +251 912 345 678."
-                required
-              />
+              Phone number
+              <span className="phone-input-row">
+                <span className="phone-country-code">
+                <span className="phone-country-flag" aria-hidden="true">{countryFlag}</span>
+                <input
+                  aria-label="Country calling code"
+                  name="countryCode"
+                  type="tel"
+                  inputMode="tel"
+                  list="country-code-options"
+                  autoComplete="tel-country-code"
+                  value={countryCode}
+                  onChange={(event) => setCountryCode(event.target.value)}
+                  pattern="\+[1-9][0-9]{0,3}"
+                  title="Choose a flagged country code or type one, such as +358."
+                  required
+                />
+                <datalist id="country-code-options">
+                  {countryCodes.map(([code, flag, country, dialCode]) => (
+                    <option key={code} value={dialCode} label={`${flag} ${country} (${dialCode})`} />
+                  ))}
+                </datalist>
+                </span>
+                <input
+                  name="phone"
+                  type="tel"
+                  autoComplete="tel-national"
+                  inputMode="tel"
+                  placeholder="912 345 678"
+                  pattern="[0-9\s()-]{6,18}"
+                  title="Enter your phone number without the country calling code."
+                  required
+                />
+              </span>
             </label>
           </div>
           <label>
