@@ -4,23 +4,19 @@ import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useRef, useState } from "react";
 
-const photos = [
-  { src: "/images/projects/deder/01.jpg", width: 591, height: 1280 },
-  { src: "/images/projects/deder/02.jpg", width: 1280, height: 590 },
-  { src: "/images/projects/deder/03.jpg", width: 1280, height: 591 },
-  { src: "/images/projects/deder/04.jpg", width: 591, height: 1280 },
-  { src: "/images/projects/deder/05.jpg", width: 1280, height: 591 },
-  { src: "/images/projects/deder/06.jpg", width: 768, height: 1024 },
-  { src: "/images/projects/deder/07.jpg", width: 768, height: 1024 },
-  { src: "/images/projects/deder/08.jpg", width: 768, height: 1024 },
-  { src: "/images/projects/deder/09.jpg", width: 768, height: 1024 },
-  { src: "/images/projects/deder/10.jpg", width: 1280, height: 576 },
-  { src: "/images/projects/deder/11.jpg", width: 1280, height: 576 },
-];
+type ProjectPhoto = { src: string; width: number; height: number; alt?: string };
 
-export default function ProjectGallery() {
+export default function ProjectGallery({ projectName, photos }: { projectName: string; photos: ProjectPhoto[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+
+  if (photos.length === 0) {
+    return (
+      <div className="project-gallery-empty" role="img" aria-label={`${projectName} has no photos yet`}>
+        <span>Project photos coming soon</span>
+      </div>
+    );
+  }
 
   function showPhoto(index: number) {
     const track = trackRef.current;
@@ -38,13 +34,13 @@ export default function ProjectGallery() {
   }
 
   return (
-    <div className="project-gallery" aria-label="Deder project photo gallery">
+    <div className="project-gallery" aria-label={`${projectName} photo gallery`}>
       <div
         className="project-gallery-viewport"
         ref={trackRef}
         onScroll={updateActivePhoto}
         tabIndex={0}
-        aria-label="Swipe or scroll through 11 project photos"
+        aria-label={`Swipe or scroll through ${photos.length} ${projectName} photos`}
       >
         {photos.map((photo, index) => (
           <div
@@ -56,7 +52,7 @@ export default function ProjectGallery() {
           >
             <Image
               src={photo.src}
-              alt={`Deder Town Water Supply Project site photo ${index + 1}`}
+              alt={photo.alt || `${projectName} site photo ${index + 1}`}
               width={photo.width}
               height={photo.height}
               sizes="(max-width: 900px) 100vw, 65vw"

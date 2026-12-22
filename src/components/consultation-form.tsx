@@ -3,24 +3,53 @@
 import { FormEvent, useRef, useState } from "react";
 import { ArrowRight, X } from "lucide-react";
 
+type SubmitStatus = { kind: "success" | "error"; message: string };
+
 export default function ConsultationForm() {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const [draftHref, setDraftHref] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
+  const [status, setStatus] = useState<SubmitStatus | null>(null);
 
-  function prepareEmailDraft(event: FormEvent<HTMLFormElement>) {
+  async function sendConsultation(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const form = event.currentTarget;
+    const formData = new FormData(form);
 
-    const formData = new FormData(event.currentTarget);
-    const name = String(formData.get("name"));
-    const email = String(formData.get("email"));
-    const phone = String(formData.get("phone") || "Not provided");
-    const details = String(formData.get("details"));
-    const subject = encodeURIComponent(`Consultation request from ${name}`);
-    const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\n\nProject details:\n${details}`,
-    );
+    setPending(true);
+    setStatus(null);
 
-    setDraftHref(`mailto:rabiraconstruction@gmail.com?subject=${subject}&body=${body}`);
+    try {
+      const response = await fetch("/api/consultation", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(formData)),
+      });
+      const result = (await response.json()) as {
+        message?: string;
+        error?: string;
+      };
+
+      if (!response.ok) {
+        setStatus({
+          kind: "error",
+          message: result.error || "Your request could not be sent. Please try again.",
+        });
+        return;
+      }
+
+      form.reset();
+      setStatus({
+        kind: "success",
+        message: result.message || "Your consultation request has been sent.",
+      });
+    } catch {
+      setStatus({
+        kind: "error",
+        message: "We couldn’t reach the email service. Please try again later.",
+      });
+    } finally {
+      setPending(false);
+    }
   }
 
   return (
@@ -41,7 +70,7 @@ export default function ConsultationForm() {
         onClick={(event) => {
           if (event.target === event.currentTarget) dialogRef.current?.close();
         }}
-        onClose={() => setDraftHref(null)}
+        onClose={() => setStatus(null)}
       >
         <div className="consultation-dialog-header">
           <div>
@@ -59,14 +88,14 @@ export default function ConsultationForm() {
         </div>
 
         <p className="consultation-intro">
-          Tell us about your project. We&apos;ll prepare an email for you to review and send.
+          Tell us about your project and our team will get back to you.
         </p>
 
-        <form
-          className="consultation-form"
-          onSubmit={prepareEmailDraft}
-          onChange={() => setDraftHref(null)}
-        >
+        <form className="consultation-form" onSubmit={sendConsultation} onChange={() => setStatus(null)}>
+          <label className="consultation-honeypot" aria-hidden="true">
+            Leave this field empty
+            <input name="companyWebsite" tabIndex={-1} autoComplete="off" />
+          </label>
           <label>
             Your name
             <input name="name" type="text" autoComplete="name" required />
@@ -77,25 +106,34 @@ export default function ConsultationForm() {
               <input name="email" type="email" autoComplete="email" required />
             </label>
             <label>
-              Phone number <span>(optional)</span>
-              <input name="phone" type="tel" autoComplete="tel" />
+              Phone number <span>Include country code, e.g. +251</span>
+              <input
+                name="phone"
+                type="tel"
+                autoComplete="tel"
+                inputMode="tel"
+                placeholder="+251 912 345 678"
+                pattern="\+[1-9][0-9\s()-]{7,18}"
+                title="Enter your number with a country code, for example +251 912 345 678."
+                required
+              />
             </label>
           </div>
           <label>
             Project details
             <textarea name="details" rows={4} required />
           </label>
-          <button className="button button-primary" type="submit">
-            Prepare email <ArrowRight size={16} />
+          <button className="button button-primary" type="submit" disabled={pending}>
+            {pending ? "Sending..." : "Send request"} <ArrowRight size={16} />
           </button>
-          {draftHref && (
-            <div className="consultation-draft" role="status">
-              <p>Your request is ready. Open the email draft to send it to us.</p>
-              <a className="button button-light" href={draftHref}>
-                Open email draft <ArrowRight size={16} />
-              </a>
-            </div>
-          )}
+          {status ? (
+            <p
+              className={status.kind === "success" ? "consultation-status success" : "consultation-status error"}
+              role={status.kind === "error" ? "alert" : "status"}
+            >
+              {status.message}
+            </p>
+          ) : null}
         </form>
       </dialog>
     </>

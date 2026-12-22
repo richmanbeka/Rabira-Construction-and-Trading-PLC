@@ -20,6 +20,31 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Website content management
+
+The website's editable content is stored in the Sanity `production` dataset for project `vo9lutw5`. The dataset is public-read so the website can display published content without exposing an API token; Sanity Studio requires an authorized Sanity account to make changes.
+
+Run the Next.js website and Sanity Studio in separate terminals:
+
+```bash
+npm run dev
+npm run studio
+```
+
+Open [http://localhost:3333](http://localhost:3333), sign in to Sanity, select **Website content**, create the document if it does not exist, and publish it. Its initial values contain the current projects, founder profiles, company contact links, and homepage copy. Uploaded images replace the existing site photos when the document is published.
+
+For a deployed site, host the Studio and set `NEXT_PUBLIC_SANITY_STUDIO_URL` to its URL in the website deployment environment. The site reads published Sanity changes live; no API token is needed in the frontend.
+
+## Consultation form email delivery
+
+The consultation form sends requests through a server-side Resend endpoint. Configure these server-only environment variables locally and in the deployment environment:
+
+- `RESEND_API_KEY` — Resend API key. Never expose it with a `NEXT_PUBLIC_` prefix.
+- `RESEND_FROM_EMAIL` — sender address verified with Resend.
+- `CONTACT_EMAIL_TO` — optional recipient override; if unset, the published company email in Sanity is used.
+
+The email must be sent from a sender/domain verified with Resend. Without these settings, the form displays a configuration error instead of pretending the message was sent.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
