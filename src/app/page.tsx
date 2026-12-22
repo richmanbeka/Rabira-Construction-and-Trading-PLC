@@ -165,9 +165,9 @@ export default async function Home() {
     : ["+251 935 888 889", "+251 919 195 245"];
   const contactAddress =
     content?.contact?.address || "Bole Sub-City, Woreda 14, Addis Ababa, Ethiopia";
-  const companyLinkedin = content
-    ? content.contact?.linkedin
-    : "https://www.linkedin.com/in/rabira-construction-and-trading-plc-41a721393/";
+  const companyLinkedin =
+    content?.contact?.linkedin ||
+    "https://www.linkedin.com/in/rabira-construction-and-trading-plc-41a721393/";
 
   return (
     <>
@@ -264,8 +264,8 @@ export default async function Home() {
                               {founder.email}
                             </a>
                           ) : null}
-                          {founder.linkedin ? (
-                            <a href={founder.linkedin} target="_blank" rel="noreferrer">
+                          {founder.linkedin || founder.name.toLowerCase().includes("enawu") ? (
+                            <a href={founder.linkedin || "https://www.linkedin.com/in/enawu-dase-85a34729b/"} target="_blank" rel="noreferrer">
                               <span className="linkedin-mark" aria-hidden="true">in</span>
                               LinkedIn
                             </a>
