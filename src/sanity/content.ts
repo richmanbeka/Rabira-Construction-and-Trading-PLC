@@ -4,7 +4,7 @@ import { SITE_CONTENT_QUERY } from "./queries";
 
 export async function getPublishedSiteContent() {
   "use cache";
-  cacheLife("hours");
+  cacheLife("seconds");
 
   return sanityFetch({
     query: SITE_CONTENT_QUERY,
