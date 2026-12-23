@@ -3,6 +3,14 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { SanityLive } from "@/sanity/live";
 import "./globals.css";
 
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Rabira Construction & Trading PLC",
+  url: "https://rabcon.et",
+  logo: "https://rabcon.et/images/rabira-logo-transparent.png",
+};
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -31,6 +39,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationSchema).replace(/</g, "\\u003c"),
+          }}
+        />
         {children}
         <SanityLive />
       </body>
