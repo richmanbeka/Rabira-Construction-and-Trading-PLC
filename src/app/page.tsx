@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 import SiteNav from "@/components/site-nav";
 import ConsultationForm from "@/components/consultation-form";
 import ProjectGallery from "@/components/project-gallery";
@@ -156,7 +157,15 @@ type SiteContent = {
   };
 };
 
-export default async function Home() {
+export default function Home() {
+  return (
+    <Suspense fallback={<main className="container section"><p>Loading Rabira Construction content…</p></main>}>
+      <HomeContent />
+    </Suspense>
+  );
+}
+
+async function HomeContent() {
   const { data } = await getPublishedSiteContent();
   const content = data as SiteContent | null;
   const contactEmail = content?.contact?.email || "rabiraconstruction@gmail.com";

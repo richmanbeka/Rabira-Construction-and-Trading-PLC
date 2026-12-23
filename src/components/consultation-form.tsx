@@ -39,10 +39,16 @@ export default function ConsultationForm() {
     setStatus(null);
 
     try {
-      const response = await fetch("/api/consultation", {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(formData)),
+        body: JSON.stringify({
+          name: formData.get("name"),
+          email: formData.get("email"),
+          phone: `${formData.get("countryCode")}${formData.get("phone")}`,
+          message: formData.get("details"),
+          companyWebsite: formData.get("companyWebsite"),
+        }),
       });
       const result = (await response.json()) as {
         message?: string;

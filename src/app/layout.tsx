@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Suspense } from "react";
 import { SanityLive } from "@/sanity/live";
 import "./globals.css";
 
@@ -7,8 +8,10 @@ const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "Rabira Construction & Trading PLC",
-  url: "https://rabcon.et",
-  logo: "https://rabcon.et/images/rabira-logo-transparent.png",
+  url: "https://www.rabcon.et",
+  logo: "https://www.rabcon.et/icon.png",
+  email: "info@rabcon.et",
+  telephone: "+251-935-888-889",
 };
 
 const geistSans = Geist({
@@ -23,6 +26,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Rabira Construction & Trading PLC",
+  metadataBase: new URL("https://www.rabcon.et"),
   description: "Construction, civil engineering and trading services in Ethiopia.",
   openGraph: {
     title: "Rabira Construction & Trading PLC",
@@ -46,7 +50,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
         {children}
-        <SanityLive />
+        <Suspense fallback={null}>
+          <SanityLive />
+        </Suspense>
       </body>
     </html>
   );
