@@ -28,6 +28,16 @@ export const metadata: Metadata = {
   title: "Rabira Construction & Trading PLC",
   metadataBase: new URL("https://www.rabcon.et"),
   description: "Construction, civil engineering and trading services in Ethiopia.",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.png", type: "image/png", sizes: "512x512" },
+      { url: "/icon-48.png", type: "image/png", sizes: "48x48" },
+      { url: "/icon-96.png", type: "image/png", sizes: "96x96" },
+      { url: "/icon-144.png", type: "image/png", sizes: "144x144" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" }],
+  },
   openGraph: {
     title: "Rabira Construction & Trading PLC",
     description: "Water works, road and building construction, plus licensed import and export trading in Ethiopia.",
