@@ -218,6 +218,9 @@ async function HomeContent() {
                   "Rabira builds on a strong technical foundation to deliver water supply, reservoir, pipeline, irrigation, road, and building projects. The company combines quality construction with dependable trading services for public institutions and private clients across Ethiopia.",
                 ]
             ).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            <p>
+              Commercial Registration No. AACATB/2/0232827/2018 — Class-A Civil Engineering / Water Works &amp; General Construction Contractor.
+            </p>
           </div>
           <div className="numbers-grid">
             <div><strong>ETB 150,000</strong><span>Registered Capital</span></div>

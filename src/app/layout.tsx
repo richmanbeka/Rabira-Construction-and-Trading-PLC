@@ -4,14 +4,30 @@ import { Suspense } from "react";
 import { SanityLive } from "@/sanity/live";
 import "./globals.css";
 
-const organizationSchema = {
+const constructionBusinessSchema = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "Rabira Construction & Trading PLC",
+  "@type": "ConstructionBusiness",
+  name: "Rabira Construction and Trading PLC",
   url: "https://www.rabcon.et",
-  logo: "https://www.rabcon.et/icon.png",
-  email: "info@rabcon.et",
-  telephone: "+251-935-888-889",
+  logo: "https://www.rabcon.et/images/rabira-logo.png",
+  foundingDate: "2025-10",
+  telephone: ["+251935888889", "+251919195245"],
+  email: "rabiraconstruction@gmail.com",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Bole Sub-City, Woreda 14",
+    addressLocality: "Addis Ababa",
+    addressCountry: "ET",
+  },
+  founder: {
+    "@type": "Person",
+    name: "Enawu Dase Juki",
+  },
+  identifier: {
+    "@type": "PropertyValue",
+    propertyID: "Commercial Registration Number",
+    value: "AACATB/2/0232827/2018",
+  },
 };
 
 const geistSans = Geist({
@@ -28,6 +44,9 @@ export const metadata: Metadata = {
   title: "Rabira Construction & Trading PLC",
   metadataBase: new URL("https://www.rabcon.et"),
   description: "Construction, civil engineering and trading services in Ethiopia.",
+  alternates: {
+    canonical: "https://www.rabcon.et",
+  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -43,6 +62,13 @@ export const metadata: Metadata = {
     description: "Water works, road and building construction, plus licensed import and export trading in Ethiopia.",
     type: "website",
     locale: "en_US",
+    url: "https://www.rabcon.et",
+    images: [
+      {
+        url: "https://www.rabcon.et/images/rabira-logo.png",
+        alt: "Rabira Construction and Trading PLC logo",
+      },
+    ],
   },
 };
 
@@ -56,7 +82,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationSchema).replace(/</g, "\\u003c"),
+            __html: JSON.stringify(constructionBusinessSchema).replace(/</g, "\\u003c"),
           }}
         />
         {children}
