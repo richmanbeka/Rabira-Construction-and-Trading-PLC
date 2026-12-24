@@ -78,9 +78,8 @@ export async function POST(request: Request) {
   try {
     const [companyEmail, customerEmail] = await Promise.all([
       resend.emails.send({
-        from: "Rabira Website <info@rabcon.et>",
-        // Temporarily replace this with a Gmail address if the company inbox is not set up yet.
-        to: ["info@rabcon.et"],
+        from: "Rabira Construction <info@rabcon.et>",
+        to: ["rabiraconstruction@gmail.com"],
         replyTo: email,
         subject: `New Consultation Request from ${name}`,
         html: `
@@ -105,15 +104,10 @@ export async function POST(request: Request) {
       }),
     ]);
 
-    if (companyEmail.error || customerEmail.error) {
-      console.error("Resend could not deliver one or more consultation emails.", {
-        companyEmailError: companyEmail.error?.message,
-        customerEmailError: customerEmail.error?.message,
-      });
-      return Response.json(
-        { error: "Your request could not be sent. Please try again later." },
-        { status: 502 },
-      );
+    const resendError = companyEmail.error ?? customerEmail.error;
+    if (resendError) {
+      console.error("Resend error:", resendError);
+      return Response.json({ error: resendError.message }, { status: 500 });
     }
   } catch (error) {
     console.error("Could not send consultation emails through Resend.", error);
