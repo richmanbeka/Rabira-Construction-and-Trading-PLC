@@ -78,7 +78,7 @@ export async function POST(request: Request) {
   try {
     const [companyEmail, customerEmail] = await Promise.all([
       resend.emails.send({
-        from: "Rabira Construction <info@rabcon.et>",
+        from: "Rabira Website <onboarding@resend.dev>",
         to: ["rabiraconstruction@gmail.com"],
         replyTo: email,
         subject: `New Consultation Request from ${name}`,
