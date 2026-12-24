@@ -76,35 +76,22 @@ export async function POST(request: Request) {
   const resend = new Resend(apiKey);
 
   try {
-    const [companyEmail, customerEmail] = await Promise.all([
-      resend.emails.send({
-        from: "Rabira Website <onboarding@resend.dev>",
-        to: ["rabiraconstruction@gmail.com"],
-        replyTo: email,
-        subject: `New Consultation Request from ${name}`,
-        html: `
-          <h2>New consultation request</h2>
-          <p><strong>Name:</strong> ${safeName}</p>
-          <p><strong>Email:</strong> ${safeEmail}</p>
-          <p><strong>Phone:</strong> ${safePhone}</p>
-          <p><strong>Project details:</strong></p>
-          <p>${safeMessage}</p>
-        `,
-      }),
-      resend.emails.send({
-        from: "Rabira Construction & Trading PLC <info@rabcon.et>",
-        to: [email],
-        subject: "We received your consultation request",
-        html: `
-          <p>Hello ${safeName},</p>
-          <p>Thank you for contacting Rabira Construction &amp; Trading PLC.</p>
-          <p>We received your consultation request, and our team will follow up with you soon.</p>
-          <p>Regards,<br />Rabira Construction &amp; Trading PLC</p>
-        `,
-      }),
-    ]);
+    const companyEmail = await resend.emails.send({
+      from: "Rabira Website <onboarding@resend.dev>",
+      to: ["rabiraconstruction@gmail.com"],
+      replyTo: email,
+      subject: `New Consultation Request from ${name}`,
+      html: `
+        <h2>New consultation request</h2>
+        <p><strong>Name:</strong> ${safeName}</p>
+        <p><strong>Email:</strong> ${safeEmail}</p>
+        <p><strong>Phone:</strong> ${safePhone}</p>
+        <p><strong>Project details:</strong></p>
+        <p>${safeMessage}</p>
+      `,
+    });
 
-    const resendError = companyEmail.error ?? customerEmail.error;
+    const resendError = companyEmail.error;
     if (resendError) {
       console.error("Resend error:", resendError);
       return Response.json({ error: resendError.message }, { status: 500 });
