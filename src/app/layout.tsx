@@ -41,6 +41,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  robots: {
+    index: false,
+    follow: false,
+  },
   title: "Rabira Construction & Trading PLC",
   metadataBase: new URL("https://www.rabcon.et"),
   description: "Construction, civil engineering and trading services in Ethiopia.",
