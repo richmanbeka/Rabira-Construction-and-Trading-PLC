@@ -2,21 +2,42 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Menu, Moon, Settings2, Sun, X } from "lucide-react";
 import type { SiteContent } from "@/data/site-content-default";
+
+const themeSubscribers = new Set<() => void>();
+
+function getThemeSnapshot() {
+  const savedTheme = window.localStorage.getItem("sample-theme");
+  return savedTheme ? savedTheme === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+}
+
+function subscribeToTheme(callback: () => void) {
+  themeSubscribers.add(callback);
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  const onSystemThemeChange = () => {
+    if (!window.localStorage.getItem("sample-theme")) callback();
+  };
+  const onStorage = (event: StorageEvent) => {
+    if (event.key === "sample-theme") callback();
+  };
+  media.addEventListener("change", onSystemThemeChange);
+  window.addEventListener("storage", onStorage);
+  return () => {
+    themeSubscribers.delete(callback);
+    media.removeEventListener("change", onSystemThemeChange);
+    window.removeEventListener("storage", onStorage);
+  };
+}
 
 export default function SiteNav({ logoSrc = "/images/sample-logo.png", brandName = "Sample Construction and Trading PLC", navigation }: { logoSrc?: string; brandName?: string; navigation: SiteContent["navigation"] }) {
   const [open, setOpen] = useState(false);
   const [activeLink, setActiveLink] = useState("/");
-  const [darkMode, setDarkMode] = useState(false);
+  const darkMode = useSyncExternalStore(subscribeToTheme, getThemeSnapshot, () => false);
 
   useEffect(() => {
-    const savedTheme = window.localStorage.getItem("sample-theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const nextDarkMode = savedTheme ? savedTheme === "dark" : prefersDark;
-    setDarkMode(nextDarkMode);
-    document.documentElement.dataset.theme = nextDarkMode ? "dark" : "light";
+    document.documentElement.dataset.theme = darkMode ? "dark" : "light";
 
     function syncActiveLink() {
       setActiveLink(window.location.hash || "/");
@@ -25,13 +46,13 @@ export default function SiteNav({ logoSrc = "/images/sample-logo.png", brandName
     syncActiveLink();
     window.addEventListener("hashchange", syncActiveLink);
     return () => window.removeEventListener("hashchange", syncActiveLink);
-  }, []);
+  }, [darkMode]);
 
   function toggleTheme() {
     const nextDarkMode = !darkMode;
-    setDarkMode(nextDarkMode);
     document.documentElement.dataset.theme = nextDarkMode ? "dark" : "light";
     window.localStorage.setItem("sample-theme", nextDarkMode ? "dark" : "light");
+    themeSubscribers.forEach((subscriber) => subscriber());
   }
 
   function selectLink(href: string) {

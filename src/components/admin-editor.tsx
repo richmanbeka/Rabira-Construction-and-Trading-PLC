@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import type { SiteContent, SiteProject } from "@/data/site-content-default";
 import { LogOut, Plus, Save, Trash2 } from "lucide-react";
@@ -15,6 +16,7 @@ function setAtPath<T>(source: T, path: (string | number)[], value: unknown): T {
 }
 
 export default function AdminEditor({ initialContent }: { initialContent: SiteContent }) {
+  const router = useRouter();
   const [content, setContent] = useState(initialContent);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
@@ -32,7 +34,7 @@ export default function AdminEditor({ initialContent }: { initialContent: SiteCo
     catch (error) { setStatus(error instanceof Error ? error.message : "Could not save content."); }
     finally { setBusy(false); }
   };
-  const logout = async () => { await fetch("/api/admin/logout", { method: "POST" }); window.location.assign("/admin/login"); };
+  const logout = async () => { await fetch("/api/admin/logout", { method: "POST" }); router.replace("/admin/login"); };
   const addProject = () => update(["portfolio", "projects"], [...content.portfolio.projects, { title: "New project", category: "Construction", period: "", image: "", imageAlt: "", details: ["Project detail"] }]);
   const removeProject = (index: number) => update(["portfolio", "projects"], content.portfolio.projects.filter((_, i) => i !== index));
   const addService = () => update(["services"], [...content.services, { title: "New service", icon: "building", image: "", description: "", steps: [] }]);
