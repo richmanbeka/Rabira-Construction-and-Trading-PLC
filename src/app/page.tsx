@@ -1,11 +1,31 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { Metadata } from "next";
+import { cacheTag } from "next/cache";
 import { Suspense } from "react";
 import SiteNav from "@/components/site-nav";
 import ConsultationForm from "@/components/consultation-form";
 import ProjectGallery from "@/components/project-gallery";
 import { ArrowRight, Building2, CheckCircle2, Droplets, Factory, Landmark, Mail, MapPin, Phone, Road, ShieldCheck, Truck, Warehouse } from "lucide-react";
 import { getSiteContent } from "@/lib/site-content";
+
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  cacheTag("site-content");
+  const content = await getSiteContent();
+  return {
+    title: content.seo.title,
+    description: content.seo.description,
+    openGraph: {
+      title: content.seo.title,
+      description: content.seo.description,
+      type: "website",
+      locale: "en_US",
+      url: "https://example.com",
+      images: [{ url: content.brandImage, alt: `${content.brandName} logo` }],
+    },
+  };
+}
 
 const serviceIcons = { water: Droplets, road: Road, building: Building2 };
 const sectorIcons = [Warehouse, Landmark, Factory, Truck];
@@ -26,6 +46,16 @@ async function HomeContent() {
   const socials = Object.entries(content.socials) as [SocialPlatform, string][];
   const socialNames: Record<SocialPlatform, string> = { linkedin: "LinkedIn", whatsapp: "WhatsApp", x: "X", youtube: "YouTube", tiktok: "TikTok" };
   return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "ConstructionBusiness",
+      name: content.brandName,
+      url: "https://example.com",
+      logo: content.brandImage,
+      telephone: content.contact.phones,
+      email: content.contact.email,
+      address: { "@type": "PostalAddress", streetAddress: content.contact.address, addressLocality: "Addis Ababa", addressCountry: "ET" },
+    }).replace(/</g, "\\u003c") }} />
     <SiteNav logoSrc={content.brandImage} brandName={content.brandName} navigation={content.navigation} />
     <main>
       <section className="hero" style={{ backgroundImage: `linear-gradient(90deg, rgba(8,40,78,.94) 0%, rgba(12,45,83,.76) 48%, rgba(10,43,77,.25) 100%), url("${content.hero.image.replaceAll('"', "")}")` }}><div className="container hero-inner"><div className="hero-content">
