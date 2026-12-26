@@ -1,1 +1,0 @@
-import{Db as e,bd as t}from"./sanity-DVjLeWED.js";function n(){let{renderingContext:n,getRenderingContext:r}=t();return e(n,r)}export{n as t};

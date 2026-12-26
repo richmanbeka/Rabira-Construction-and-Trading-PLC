@@ -3,22 +3,21 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, Moon, Settings2, Sun, X } from "lucide-react";
+import type { SiteContent } from "@/data/site-content-default";
 
-const links = [
-  { label: "Home", href: "/" },
-  { label: "About Us", href: "#about" },
-  { label: "Construction Division", href: "#construction" },
-  { label: "Trading Division", href: "#trading" },
-  { label: "Projects", href: "#projects" },
-  { label: "Contact Us", href: "#contact" },
-];
-
-export default function SiteNav() {
+export default function SiteNav({ logoSrc = "/images/sample-logo.png", brandName = "Sample Construction and Trading PLC", navigation }: { logoSrc?: string; brandName?: string; navigation: SiteContent["navigation"] }) {
   const [open, setOpen] = useState(false);
   const [activeLink, setActiveLink] = useState("/");
+  const [darkMode, setDarkMode] = useState(false);
 
   useEffect(() => {
+    const savedTheme = window.localStorage.getItem("sample-theme");
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const nextDarkMode = savedTheme ? savedTheme === "dark" : prefersDark;
+    setDarkMode(nextDarkMode);
+    document.documentElement.dataset.theme = nextDarkMode ? "dark" : "light";
+
     function syncActiveLink() {
       setActiveLink(window.location.hash || "/");
     }
@@ -28,16 +27,32 @@ export default function SiteNav() {
     return () => window.removeEventListener("hashchange", syncActiveLink);
   }, []);
 
+  function toggleTheme() {
+    const nextDarkMode = !darkMode;
+    setDarkMode(nextDarkMode);
+    document.documentElement.dataset.theme = nextDarkMode ? "dark" : "light";
+    window.localStorage.setItem("sample-theme", nextDarkMode ? "dark" : "light");
+  }
+
   function selectLink(href: string) {
     setActiveLink(href);
     setOpen(false);
   }
 
+  const links = [
+    { label: navigation.home, href: "/" },
+    { label: navigation.about, href: "#about" },
+    { label: navigation.construction, href: "#construction" },
+    { label: navigation.trading, href: "#trading" },
+    { label: navigation.projects, href: "#projects" },
+    { label: navigation.contact, href: "#contact" },
+  ];
+
   return (
     <nav className="navbar" aria-label="Main navigation">
       <div className="container nav-inner">
-        <Link className="brand" href="/" aria-label="Rabira home" onClick={() => selectLink("/")}>
-          <Image src="/images/rabira-logo-transparent.png" alt="Rabira Construction and Trading PLC" width={72} height={72} priority />
+        <Link className="brand" href="/" aria-label={`${brandName} home`} onClick={() => selectLink("/")}>
+          <Image src={logoSrc} alt={brandName} width={72} height={72} priority unoptimized />
         </Link>
 
         <div className="nav-links" id="site-menu" data-open={open || undefined}>
@@ -78,8 +93,24 @@ export default function SiteNav() {
         </div>
 
         <a className="quote-button" href="#contact" onClick={() => selectLink("#contact")}>
-          Get a Quote
+          {navigation.quote}
         </a>
+
+        <Link className="admin-nav-button" href="/admin" aria-label="Open website admin">
+          <Settings2 size={16} />
+          <span>{navigation.admin}</span>
+        </Link>
+
+        <button
+          className="theme-toggle"
+          type="button"
+          aria-pressed={darkMode}
+          aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
+          title={darkMode ? "Switch to light mode" : "Switch to dark mode"}
+          onClick={toggleTheme}
+        >
+          {darkMode ? <Sun size={18} /> : <Moon size={18} />}
+        </button>
 
         <button
           className="nav-toggle"

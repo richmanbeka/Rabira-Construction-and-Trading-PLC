@@ -1,1 +1,0 @@
-var e=[`sanity.imageAsset`,`sanity.fileAsset`];function t(t){return t.type===`document`&&!(t.type===`document`&&e.includes(t.name))}function n(e,t){return e.name===t?!0:e.type?n(e.type,t):!1}export{n,t};

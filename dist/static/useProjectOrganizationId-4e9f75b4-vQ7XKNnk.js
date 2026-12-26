@@ -1,1 +1,0 @@
-import{Pb as e,Ux as t,vx as n,wb as r,yd as i}from"./sanity-DVjLeWED.js";var a=t(),o={value:null,loading:!0};function s(){let t=a.c(2),s=i(),l;return t[0]===s?l=t[1]:(l=s.getOrganizationId().pipe(n(c),e({value:null,loading:!0})),t[0]=s,t[1]=l),r(l,o)}function c(e){return{value:e,loading:!1}}export{s as t};

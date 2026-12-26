@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: "/admin",
     },
-    sitemap: "https://www.rabcon.et/sitemap.xml",
+    sitemap: "https://example.com/sitemap.xml",
   };
 }

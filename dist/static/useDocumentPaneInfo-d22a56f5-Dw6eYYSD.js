@@ -1,1 +1,0 @@
-import{r as e}from"./rolldown-runtime-BLXQ4ufn.js";import{Wx as t,x_ as n}from"./sanity-DVjLeWED.js";var r=e(t(),1);function i(){let e=r.use(n);if(!e)throw Error(`DocumentPane: missing info context value`);return e}export{i as t};

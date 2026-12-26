@@ -2,6 +2,7 @@
 
 import { FormEvent, useRef, useState } from "react";
 import { ArrowRight, X } from "lucide-react";
+import type { SiteContent } from "@/data/site-content-default";
 
 type SubmitStatus = { kind: "success" | "error"; message: string };
 
@@ -23,7 +24,7 @@ const countryCodes = [
   ["BR", "🇧🇷", "Brazil", "+55"], ["MX", "🇲🇽", "Mexico", "+52"],
 ] as const;
 
-export default function ConsultationForm() {
+export default function ConsultationForm({ copy }: { copy: SiteContent["form"] }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [countryCode, setCountryCode] = useState("+251");
   const countryFlag = countryCodes.find(([, , , dialCode]) => dialCode === countryCode)?.[1] || "🌐";
@@ -58,7 +59,7 @@ export default function ConsultationForm() {
       if (!response.ok) {
         setStatus({
           kind: "error",
-          message: result.error || "Your request could not be sent. Please try again.",
+          message: result.error || copy.error,
         });
         return;
       }
@@ -66,12 +67,12 @@ export default function ConsultationForm() {
       form.reset();
       setStatus({
         kind: "success",
-        message: result.message || "Your consultation request has been sent.",
+        message: copy.success,
       });
     } catch {
       setStatus({
         kind: "error",
-        message: "We couldn’t reach the email service. Please try again later.",
+        message: copy.networkError,
       });
     } finally {
       setPending(false);
@@ -86,7 +87,7 @@ export default function ConsultationForm() {
         aria-haspopup="dialog"
         onClick={() => dialogRef.current?.showModal()}
       >
-        Request a Consultation <ArrowRight size={16} />
+        {copy.button} <ArrowRight size={16} />
       </button>
 
       <dialog
@@ -100,13 +101,13 @@ export default function ConsultationForm() {
       >
         <div className="consultation-dialog-header">
           <div>
-            <p className="section-kicker">Let&apos;s talk</p>
-            <h2 id="consultation-title">Request a Consultation</h2>
+            <p className="section-kicker">{copy.eyebrow}</p>
+            <h2 id="consultation-title">{copy.title}</h2>
           </div>
           <button
             className="consultation-close"
             type="button"
-            aria-label="Close consultation form"
+            aria-label={copy.closeLabel}
             onClick={() => dialogRef.current?.close()}
           >
             <X size={20} />
@@ -114,25 +115,25 @@ export default function ConsultationForm() {
         </div>
 
         <p className="consultation-intro">
-          Tell us about your project and our team will get back to you.
+          {copy.intro}
         </p>
 
         <form className="consultation-form" onSubmit={sendConsultation} onChange={() => setStatus(null)}>
           <label className="consultation-honeypot" aria-hidden="true">
-            Leave this field empty
+            {copy.honeypot}
             <input name="companyWebsite" tabIndex={-1} autoComplete="off" />
           </label>
           <label>
-            Your name
+            {copy.name}
             <input name="name" type="text" autoComplete="name" required />
           </label>
           <div className="consultation-form-row">
             <label>
-              Email address
+              {copy.email}
               <input name="email" type="email" autoComplete="email" required />
             </label>
             <label>
-              Phone number
+              {copy.phone}
               <span className="phone-input-row">
                 <span className="phone-country-code">
                 <span className="phone-country-flag" aria-hidden="true">{countryFlag}</span>
@@ -146,7 +147,7 @@ export default function ConsultationForm() {
                   value={countryCode}
                   onChange={(event) => setCountryCode(event.target.value)}
                   pattern="\+[1-9][0-9]{0,3}"
-                  title="Choose a flagged country code or type one, such as +358."
+                  title={copy.codeTitle}
                   required
                 />
                 <datalist id="country-code-options">
@@ -160,20 +161,20 @@ export default function ConsultationForm() {
                   type="tel"
                   autoComplete="tel-national"
                   inputMode="tel"
-                  placeholder="912 345 678"
+                  placeholder={copy.phonePlaceholder}
                   pattern="[0-9\s()-]{6,18}"
-                  title="Enter your phone number without the country calling code."
+                  title={copy.phoneTitle}
                   required
                 />
               </span>
             </label>
           </div>
           <label>
-            Project details
+            {copy.details}
             <textarea name="details" rows={4} required />
           </label>
           <button className="button button-primary" type="submit" disabled={pending}>
-            {pending ? "Sending..." : "Send request"} <ArrowRight size={16} />
+            {pending ? copy.pending : copy.send} <ArrowRight size={16} />
           </button>
           {status ? (
             <p

@@ -1,4 +1,5 @@
 import { Resend } from "resend";
+import { getSiteContent } from "@/lib/site-content";
 
 type ContactPayload = {
   name?: unknown;
@@ -77,8 +78,8 @@ export async function POST(request: Request) {
 
   try {
     const companyEmail = await resend.emails.send({
-      from: "Rabira Website <onboarding@resend.dev>",
-      to: ["rabiraconstruction@gmail.com"],
+      from: "Sample Construction Website <onboarding@resend.dev>",
+      to: [process.env.CONTACT_EMAIL_TO?.trim() || (await getSiteContent()).contact.email],
       replyTo: email,
       subject: `New Consultation Request from ${name}`,
       html: `

@@ -1,1 +1,0 @@
-import{r as e}from"./rolldown-runtime-BLXQ4ufn.js";import{M as t,Wx as n}from"./sanity-DVjLeWED.js";var r=e(n(),1),i=e(t(),1);function a(e){let[t,n]=r.useState(e);return(0,i.default)(t,e)?t:(n(e),e)}export{a as t};

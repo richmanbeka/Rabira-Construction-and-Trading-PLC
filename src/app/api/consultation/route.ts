@@ -1,5 +1,4 @@
-import { sanityClient } from "@/sanity/live";
-import { CONTACT_EMAIL_QUERY } from "@/sanity/queries";
+import { getSiteContent } from "@/lib/site-content";
 
 type ConsultationPayload = {
   name?: unknown;
@@ -68,22 +67,7 @@ export async function POST(request: Request) {
     );
   }
 
-  let recipient: string | null | undefined = process.env.CONTACT_EMAIL_TO?.trim();
-  if (!recipient) {
-    try {
-      recipient = await sanityClient
-        .withConfig({ useCdn: false })
-        .fetch<string | null>(CONTACT_EMAIL_QUERY);
-    } catch (error) {
-      console.error("Could not load consultation email recipient from Sanity.", error);
-      return Response.json(
-        { error: "We couldn’t send your request right now. Please try again later." },
-        { status: 503 },
-      );
-    }
-  }
-
-  recipient ||= "rabiraconstruction@gmail.com";
+  const recipient = process.env.CONTACT_EMAIL_TO?.trim() || (await getSiteContent()).contact.email;
 
   let response: Response;
   try {
@@ -126,3 +110,4 @@ export async function POST(request: Request) {
 
   return Response.json({ message: "Thanks — your consultation request has been sent." });
 }
+
