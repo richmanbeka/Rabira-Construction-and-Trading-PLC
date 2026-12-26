@@ -30,7 +30,8 @@ export function isSiteContent(value: unknown): value is SiteContent {
   if (!hasTextFields(value.hero, ["eyebrow", "title", "lead", "primaryButton", "secondaryButton", "image"])) return false;
   if (!hasTextFields(value.about, ["eyebrow", "title"]) || !isRecord(value.about)) return false;
   if (!isStringList(value.about.paragraphs) || !Array.isArray(value.about.metrics)) return false;
-  if (!isRecord(value.team) || !["heading", "name", "role", "description", "areasHeading"].every((key) => isString(value.team[key])) || !isStringList(value.team.areas)) return false;
+  if (!isRecord(value.team)) return false;
+  if (!["heading", "name", "role", "description", "areasHeading"].every((key) => isString(value.team[key])) || !isStringList(value.team.areas)) return false;
   if (!hasTextFields(value.vision, ["heading", "text"]) || !hasTextFields(value.values, ["heading", "text"])) return false;
   if (!hasTextFields(value.mission, ["heading"]) || !isRecord(value.mission) || !isStringList(value.mission.items)) return false;
   if (!hasTextFields(value.construction, ["eyebrow", "title", "lead", "learnMore", "howItWorks"])) return false;
@@ -40,9 +41,11 @@ export function isSiteContent(value: unknown): value is SiteContent {
   if (!Array.isArray(value.about.metrics) || value.about.metrics.length > 20 || !value.about.metrics.every((item) => hasTextFields(item, ["value", "label"]))) return false;
   if (!Array.isArray(value.services) || value.services.length > 30 || !value.services.every((item) => hasTextFields(item, ["title", "icon", "image", "description"]) && isRecord(item) && isStringList(item.steps))) return false;
   if (!Array.isArray(value.sectors) || value.sectors.length > 30 || !value.sectors.every((item) => hasTextFields(item, ["name"]) && isRecord(item) && isStringList(item.items))) return false;
-  if (!isRecord(value.portfolio) || !["eyebrow", "title"].every((key) => isString(value.portfolio[key])) || !Array.isArray(value.portfolio.projects)) return false;
+  if (!isRecord(value.portfolio)) return false;
+  if (!["eyebrow", "title"].every((key) => isString(value.portfolio[key])) || !Array.isArray(value.portfolio.projects)) return false;
   if (value.portfolio.projects.length > 100 || !value.portfolio.projects.every((item) => hasTextFields(item, ["title", "category", "period", "image", "imageAlt"]) && isRecord(item) && isStringList(item.details))) return false;
-  if (!isRecord(value.socials) || !["linkedin", "whatsapp", "x", "youtube", "tiktok"].every((key) => isString(value.socials[key]))) return false;
+  if (!isRecord(value.socials)) return false;
+  if (!["linkedin", "whatsapp", "x", "youtube", "tiktok"].every((key) => isString(value.socials[key]))) return false;
   return true;
 }
 
