@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { cacheTag } from "next/cache";
+import { Suspense } from "react";
 import "./globals.css";
 import { getSiteContent } from "@/lib/site-content";
 
@@ -16,6 +18,8 @@ const geistMono = localFont({
 });
 
 export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  cacheTag("site-content");
   const content = await getSiteContent();
   return {
     robots: { index: false, follow: false },
@@ -44,7 +48,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function RootLayout({ children }: LayoutProps<"/">) {
+async function BusinessSchema() {
   const content = await getSiteContent();
   const constructionBusinessSchema = {
     "@context": "https://schema.org",
@@ -57,17 +61,23 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     address: { "@type": "PostalAddress", streetAddress: content.contact.address, addressLocality: "Addis Ababa", addressCountry: "ET" },
   };
   return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(constructionBusinessSchema).replace(/</g, "\\u003c"),
+      }}
+    />
+  );
+}
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(constructionBusinessSchema).replace(/</g, "\\u003c"),
-          }}
-        />
+        <Suspense fallback={null}><BusinessSchema /></Suspense>
         {children}
       </body>
     </html>

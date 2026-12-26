@@ -1,4 +1,4 @@
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { getSiteContent, isSiteContent, saveSiteContent } from "@/lib/site-content";
 
@@ -38,5 +38,6 @@ export async function PUT(request: Request) {
   }
 
   revalidatePath("/");
+  revalidateTag("site-content", "max");
   return Response.json({ ok: true, message: "Website content saved." });
 }
